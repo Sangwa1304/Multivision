@@ -1,6 +1,6 @@
 # Multivision — Architecture détaillée de publication et synchronisation Google Drive
 
-- Version : 1.2
+- Version : 1.3
 - Statut : spécification d'architecture basée sur les décisions confirmées du propriétaire ; détails techniques identifiés comme à définir
 - Date : 2026-12-18
 - Document normatif associé : [architecture-baseline.md](architecture-baseline.md)
@@ -35,7 +35,8 @@ Les termes :
 - SQLite est confirmé pour la base de travail Windows.
 - WPF avec C# et .NET est confirmé pour l'application Windows.
 - .NET MAUI avec C# est confirmé pour l'application Android.
-- Le format de publication et la gestion des clés restent à définir.
+- OWN-016 : les publications Android sont des bases SQLite autonomes distinctes de la base de travail Windows, filtrées aux données autorisées et utilisées en lecture seule sur Android.
+- La gestion des clés reste à définir.
 
 Cette décision remplace les anciennes règles autorisant Android à ajouter ou modifier des clients, ainsi que l'ancien scénario de connexion directe Android-Windows par VPN.
 
@@ -56,7 +57,8 @@ Il existe trois espaces de données distincts. Ils ne doivent jamais être confo
 ### 3.2 Publication distante Google Drive
 
 - Emplacement logique : dossier Multivision dédié dans le compte Google autorisé.
-- Contenu : instantanés de consultation versionnés, manifeste et métadonnées nécessaires.
+- Contenu : bases SQLite autonomes de consultation, filtrées aux données autorisées, versionnées, accompagnées d'un manifeste et des métadonnées nécessaires.
+- Chaque base publiée est distincte de la base SQLite active de Windows et ne constitue jamais un fichier de travail partagé.
 - Écriture : application Windows uniquement.
 - Lecture : applications Windows et Android selon leurs besoins.
 - Android ne modifie, ne renomme, ne supprime et ne remplace aucune publication.
@@ -65,9 +67,9 @@ Il existe trois espaces de données distincts. Ils ne doivent jamais être confo
 ### 3.3 Copie locale Android
 
 - Emplacement : stockage privé de l'application Android.
-- Contenu : dernière publication téléchargée, déchiffrée et validée pour consultation.
+- Contenu : copie locale de la base SQLite autonome publiée, téléchargée, déchiffrée et validée pour consultation.
 - Autorité : copie non autoritaire, dérivée de Windows.
-- Accès métier : lecture seule.
+- Accès : base ouverte en lecture seule ; aucune écriture métier n'est autorisée.
 - Android peut remplacer cette copie uniquement par une publication plus récente, entièrement reçue et vérifiée.
 - Android ne téléverse aucune modification métier.
 
@@ -105,7 +107,7 @@ Le processus doit suivre cet ordre logique :
 1. Identifier la version logique des données source.
 2. Créer un instantané cohérent à un point de transaction défini.
 3. Extraire uniquement les tables, colonnes et relations autorisées pour Android.
-4. Produire un paquet autonome dans un format compatible Android.
+4. Produire une base SQLite autonome distincte de la base de travail Windows, contenant uniquement les tables, colonnes et relations autorisées pour Android.
 5. Ajouter les métadonnées de version et de schéma.
 6. Calculer une empreinte cryptographique du contenu.
 7. Chiffrer le paquet avant transfert vers Google Drive.
@@ -302,7 +304,7 @@ Il est interdit de :
 | Moteur de base Windows | SQLite — confirmé par le propriétaire |
 | Interface Windows | WPF avec C# et .NET — confirmé par le propriétaire |
 | Application Android | .NET MAUI avec C# — confirmé par le propriétaire |
-| Format d'instantané Android | À définir |
+| Format de publication Android | Base SQLite autonome distincte de la base Windows, filtrée et en lecture seule sur Android — confirmé par OWN-016 |
 | Modèle de données publié | À définir |
 | API Google Drive et scopes OAuth | À définir |
 | Organisation exacte du dossier Drive | À définir |
@@ -342,6 +344,7 @@ Aucun de ces tests n'a été exécuté au moment de la rédaction.
 - Framework de l'application Windows choisi : WPF avec C# et .NET.
 - Framework de l'application Android choisi : .NET MAUI avec C#.
 - Base Windows créée ou inspectée : non.
+- Format de publication Android : SQLite autonome distinct, confirmé par OWN-016.
 - Application Windows créée : non.
 - Application Android créée : non.
 - Intégration Google Drive : non.
