@@ -1,6 +1,6 @@
 # Multivision — Architecture détaillée de publication et synchronisation Google Drive
 
-- Version : 1.0
+- Version : 1.1
 - Statut : spécification d'architecture basée sur les décisions confirmées du propriétaire ; détails techniques identifiés comme à définir
 - Date : 2026-12-18
 - Document normatif associé : [architecture-baseline.md](architecture-baseline.md)
@@ -22,6 +22,8 @@ Les termes :
 
 ## 2. Décisions propriétaires applicables
 
+- L'application Windows utilisera WPF avec C# et .NET.
+
 - Un seul PC Windows est le poste maître.
 - La base de travail officielle est hébergée et modifiée sur Windows.
 - Android est une application strictement en lecture seule.
@@ -30,7 +32,9 @@ Les termes :
 - Android peut consulter sa dernière copie locale valide sans connexion Internet.
 - Les données et échanges doivent être sécurisés et chiffrés.
 - Aucun VPN, serveur relais, backend cloud propre à Multivision ou autre service cloud tiers n'est requis ni autorisé par cette décision.
-- SQLite est confirmé pour la base de travail Windows. Les choix de framework d'interface, de format de publication et de gestion des clés restent à définir.
+- SQLite est confirmé pour la base de travail Windows.
+- WPF avec C# et .NET est confirmé pour l'application Windows.
+- Le framework Android, le format de publication et la gestion des clés restent à définir.
 
 Cette décision remplace les anciennes règles autorisant Android à ajouter ou modifier des clients, ainsi que l'ancien scénario de connexion directe Android-Windows par VPN.
 
@@ -295,6 +299,7 @@ Il est interdit de :
 | Sujet | État |
 |---|---|
 | Moteur de base Windows | SQLite — confirmé par le propriétaire |
+| Interface Windows | WPF avec C# et .NET — confirmé par le propriétaire |
 | Format d'instantané Android | À définir |
 | Modèle de données publié | À définir |
 | API Google Drive et scopes OAuth | À définir |
@@ -332,6 +337,7 @@ Aucun de ces tests n'a été exécuté au moment de la rédaction.
 
 - Architecture cible documentée : oui.
 - Moteur de base Windows choisi : SQLite.
+- Framework de l'application Windows choisi : WPF avec C# et .NET.
 - Base Windows créée ou inspectée : non.
 - Application Windows créée : non.
 - Application Android créée : non.
