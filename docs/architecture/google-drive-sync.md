@@ -1,6 +1,6 @@
 # Multivision — Architecture détaillée de publication et synchronisation Google Drive
 
-- Version : 1.1
+- Version : 1.2
 - Statut : spécification d'architecture basée sur les décisions confirmées du propriétaire ; détails techniques identifiés comme à définir
 - Date : 2026-12-18
 - Document normatif associé : [architecture-baseline.md](architecture-baseline.md)
@@ -34,7 +34,8 @@ Les termes :
 - Aucun VPN, serveur relais, backend cloud propre à Multivision ou autre service cloud tiers n'est requis ni autorisé par cette décision.
 - SQLite est confirmé pour la base de travail Windows.
 - WPF avec C# et .NET est confirmé pour l'application Windows.
-- Le framework Android, le format de publication et la gestion des clés restent à définir.
+- .NET MAUI avec C# est confirmé pour l'application Android.
+- Le format de publication et la gestion des clés restent à définir.
 
 Cette décision remplace les anciennes règles autorisant Android à ajouter ou modifier des clients, ainsi que l'ancien scénario de connexion directe Android-Windows par VPN.
 
@@ -300,6 +301,7 @@ Il est interdit de :
 |---|---|
 | Moteur de base Windows | SQLite — confirmé par le propriétaire |
 | Interface Windows | WPF avec C# et .NET — confirmé par le propriétaire |
+| Application Android | .NET MAUI avec C# — confirmé par le propriétaire |
 | Format d'instantané Android | À définir |
 | Modèle de données publié | À définir |
 | API Google Drive et scopes OAuth | À définir |
@@ -338,6 +340,7 @@ Aucun de ces tests n'a été exécuté au moment de la rédaction.
 - Architecture cible documentée : oui.
 - Moteur de base Windows choisi : SQLite.
 - Framework de l'application Windows choisi : WPF avec C# et .NET.
+- Framework de l'application Android choisi : .NET MAUI avec C#.
 - Base Windows créée ou inspectée : non.
 - Application Windows créée : non.
 - Application Android créée : non.
