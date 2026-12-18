@@ -154,7 +154,7 @@ Les secrets, jetons, clés et copies complètes de données personnelles ne doiv
 | Base de travail Windows | SQLite | Confirmé par OWN-013 |
 | Publication et copie locale Android | Base SQLite autonome distincte, filtrée et utilisée en lecture seule | Confirmé par OWN-016 |
 | Transport cloud | Google Drive API via OAuth | Direction approuvée ; intégration et configuration à concevoir |
-| Format de publication | Instantané versionné, autonome et chiffré | Exigence ; format à définir |
+| Format de publication | Base SQLite autonome, distincte de la base Windows, filtrée, versionnée et chiffrée | Confirmé par OWN-016 ; détails du paquet à définir |
 | Accès aux données | Entity Framework Core | À valider |
 | Version .NET | Version LTS compatible avec les plateformes retenues | À déterminer |
 
