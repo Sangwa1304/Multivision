@@ -36,6 +36,7 @@ Les statuts utilisés dans ce document :
 | OWN-010 | Windows est le seul appareil autorisé à modifier la base de travail et à publier de nouvelles versions de données. | Confirmée |
 | OWN-011 | La synchronisation est unidirectionnelle : Windows vers Google Drive vers Android. Aucun changement métier ne remonte d'Android vers Windows. | Confirmée |
 | OWN-012 | Android conserve une copie locale de consultation et peut afficher la dernière publication valide lorsque le réseau est indisponible. | Confirmée dans son principe |
+| OWN-013 | Le moteur de base de données de travail sur Windows est SQLite. Cette décision ne fixe pas à elle seule le format de publication ni le moteur de stockage local Android. | Confirmée |
 
 ## 3. Invariants non négociables
 
@@ -107,10 +108,10 @@ Le flux normatif est détaillé dans [google-drive-sync.md](google-drive-sync.md
 
 ### 6.1 Données métier
 
-- La base Windows reste la base de travail.
-- Le format de la publication Android doit être indépendant des fichiers internes du moteur de base Windows.
-- Il est interdit de synchroniser un fichier de base actif pendant qu'il est utilisé en écriture.
-- Le format exact de l'instantané mobile (par exemple base SQLite de lecture seule ou paquet de données structuré) reste à valider après choix du moteur central et du modèle de données.
+- La base Windows reste la base de travail et utilise SQLite.
+- Le fichier SQLite actif de Windows ne doit jamais être synchronisé directement pendant son utilisation.
+- Windows doit produire un instantané cohérent distinct pour la publication.
+- Le format exact de l'instantané mobile et son éventuel moteur local Android restent à valider.
 
 ### 6.2 Sécurité
 
@@ -145,7 +146,7 @@ Les secrets, jetons, clés et copies complètes de données personnelles ne doiv
 | Application Windows | WPF avec C# | À valider |
 | API Windows locale | Non requise pour la synchronisation Drive décrite ici ; peut être réévaluée seulement si un besoin distinct est approuvé | Non retenue actuellement |
 | Application Android | .NET MAUI avec C# | À valider |
-| Base de travail Windows | SQL Server ou autre moteur compatible .NET | À décider |
+| Base de travail Windows | SQLite | Confirmé par OWN-013 |
 | Copie locale Android | SQLite en lecture seule ou autre format local adapté | À décider |
 | Transport cloud | Google Drive API via OAuth | Direction approuvée ; intégration et configuration à concevoir |
 | Format de publication | Instantané versionné, autonome et chiffré | Exigence ; format à définir |
@@ -178,14 +179,15 @@ Aucun projet, package ou service ne doit être généré sur la seule base des p
 
 ## 9. Questions restantes avant implémentation
 
-1. Quel moteur de base de données sera utilisé sur Windows ?
-2. Quel format autonome sera publié pour Android ?
-3. Le même compte Google sera-t-il connecté dans les deux applications, ou Windows partagera-t-il un dossier avec un compte Android distinct ?
-4. Quel est le modèle de droits Google Drive exact et quel flux OAuth sera utilisé sur Windows et Android ?
-5. Comment la clé de chiffrement applicatif sera-t-elle initialisée, protégée, partagée et récupérée ?
-6. Quelles tables et quels champs sont autorisés dans la copie Android ?
-7. À quelle fréquence Windows publiera-t-il automatiquement les nouvelles versions ?
-8. À quelle fréquence Android vérifiera-t-il les nouvelles publications, et l'utilisateur pourra-t-il déclencher une actualisation manuelle ?
+1. Quel framework d'interface sera utilisé pour l'application Windows ?
+2. Quel framework sera utilisé pour l'application Android ?
+3. Quel format autonome sera publié pour Android ?
+4. Le même compte Google sera-t-il connecté dans les deux applications, ou Windows partagera-t-il un dossier avec un compte Android distinct ?
+5. Quel est le modèle de droits Google Drive exact et quel flux OAuth sera utilisé sur Windows et Android ?
+6. Comment la clé de chiffrement applicatif sera-t-elle initialisée, protégée, partagée et récupérée ?
+7. Quelles tables et quels champs sont autorisés dans la copie Android ?
+8. À quelle fréquence Windows publiera-t-il automatiquement les nouvelles versions ?
+9. À quelle fréquence Android vérifiera-t-il les nouvelles publications, et l'utilisateur pourra-t-il déclencher une actualisation manuelle ?
 
 Ces questions ne changent pas les invariants déjà confirmés. Elles précisent l'implémentation.
 
@@ -197,6 +199,6 @@ Ces questions ne changent pas les invariants déjà confirmés. Elles précisent
 - aucune intégration Google Drive n'a été réalisée ;
 - aucun compte Google n'a été connecté ;
 - aucun test de synchronisation, chiffrement, hors ligne ou restauration n'a été exécuté ;
-- les choix de moteur de base, format d'instantané, OAuth et gestion des clés restent à définir.
+- SQLite est confirmé pour la base de travail Windows ; le format d'instantané, OAuth et la gestion des clés restent à définir.
 
 Toute session ultérieure doit appliquer les sections 2 et 3 comme décisions normatives, et consulter [google-drive-sync.md](google-drive-sync.md) avant de toucher au mécanisme de données. Une ancienne discussion ou un document supersédé ne peut pas réactiver les capacités d'écriture Android ou le VPN sans décision explicite du propriétaire.
