@@ -1,6 +1,6 @@
 # Multivision — Baseline d'architecture
 
-- Version : 0.6
+- Version : 0.7
 - Statut : baseline normative selon les décisions confirmées du propriétaire
 - Date : 2026-12-18
 - Référentiel de gouvernance : `project-architecture-governance`
@@ -38,6 +38,7 @@ Les statuts utilisés dans ce document :
 | OWN-012 | Android conserve une copie locale de consultation et peut afficher la dernière publication valide lorsque le réseau est indisponible. | Confirmée dans son principe |
 | OWN-013 | Le moteur de base de données de travail sur Windows est SQLite. Cette décision ne fixe pas à elle seule le format de publication ni le moteur de stockage local Android. | Confirmée |
 | OWN-014 | L'interface de l'application principale Windows sera développée avec WPF, en C# et .NET. | Confirmée |
+| OWN-015 | L'application Android sera développée avec .NET MAUI et C#. Elle reste strictement en lecture seule pour les données métier. | Confirmée |
 
 ## 3. Invariants non négociables
 
@@ -146,7 +147,7 @@ Les secrets, jetons, clés et copies complètes de données personnelles ne doiv
 |---|---|---|
 | Application Windows | WPF avec C# et .NET | Confirmé par OWN-014 |
 | API Windows locale | Non requise pour la synchronisation Drive décrite ici ; peut être réévaluée seulement si un besoin distinct est approuvé | Non retenue actuellement |
-| Application Android | .NET MAUI avec C# | À valider |
+| Application Android | .NET MAUI avec C# | Confirmé par OWN-015 |
 | Base de travail Windows | SQLite | Confirmé par OWN-013 |
 | Copie locale Android | SQLite en lecture seule ou autre format local adapté | À décider |
 | Transport cloud | Google Drive API via OAuth | Direction approuvée ; intégration et configuration à concevoir |
@@ -180,14 +181,13 @@ Aucun projet, package ou service ne doit être généré sur la seule base des p
 
 ## 9. Questions restantes avant implémentation
 
-1. Quel framework sera utilisé pour l'application Android ?
-2. Quel format autonome sera publié pour Android ?
-3. Le même compte Google sera-t-il connecté dans les deux applications, ou Windows partagera-t-il un dossier avec un compte Android distinct ?
-4. Quel est le modèle de droits Google Drive exact et quel flux OAuth sera utilisé sur Windows et Android ?
-5. Comment la clé de chiffrement applicatif sera-t-elle initialisée, protégée, partagée et récupérée ?
-6. Quelles tables et quels champs sont autorisés dans la copie Android ?
-7. À quelle fréquence Windows publiera-t-il automatiquement les nouvelles versions ?
-8. À quelle fréquence Android vérifiera-t-il les nouvelles publications, et l'utilisateur pourra-t-il déclencher une actualisation manuelle ?
+1. Quel format autonome sera publié pour Android ?
+2. Le même compte Google sera-t-il connecté dans les deux applications, ou Windows partagera-t-il un dossier avec un compte Android distinct ?
+3. Quel est le modèle de droits Google Drive exact et quel flux OAuth sera utilisé sur Windows et Android ?
+4. Comment la clé de chiffrement applicatif sera-t-elle initialisée, protégée, partagée et récupérée ?
+5. Quelles tables et quels champs sont autorisés dans la copie Android ?
+6. À quelle fréquence Windows publiera-t-il automatiquement les nouvelles versions ?
+7. À quelle fréquence Android vérifiera-t-il les nouvelles publications, et l'utilisateur pourra-t-il déclencher une actualisation manuelle ?
 
 Ces questions ne changent pas les invariants déjà confirmés. Elles précisent l'implémentation.
 
