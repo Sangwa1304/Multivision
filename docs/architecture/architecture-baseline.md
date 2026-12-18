@@ -1,6 +1,6 @@
 # Multivision — Baseline d'architecture
 
-- Version : 0.2
+- Version : 0.3
 - Statut : baseline mise à jour selon les décisions du propriétaire
 - Date : 2026-12-18
 - Référentiel de gouvernance : `project-architecture-governance`
@@ -23,7 +23,7 @@ Ce document sépare les décisions confirmées par le propriétaire des proposit
 | OWN-005 | La technologie de développement appartient à l'écosystème .NET. | Confirmée |
 | OWN-006 | La communication Android-Windows doit être possible depuis n'importe quel endroit. | Confirmée |
 | OWN-007 | Aucun service cloud, relais hébergé ou service tiers en ligne n'est autorisé pour le fonctionnement de Multivision. | Confirmée |
-| OWN-008 | Les échanges et les données doivent bénéficier d'une sécurité stricte et d'un chiffrement adapté. | Confirmée dans son principe |
+| OWN-008 | Les échanges et les données doivent bénéficier d'une sécurité stricte et d'un chiffrement adapté. | Confirmée dans son principe |\n| OWN-009 | Le VPN privé est accepté à condition qu'il ne nécessite aucun abonnement payant. | Confirmée |
 
 ## 3. Principes fonctionnels et invariants
 
@@ -69,7 +69,7 @@ Limites :
 
 La communication doit fonctionner depuis n'importe quel endroit, sans service cloud ni relais tiers. Le modèle logique est donc une communication entre l'application Android et l'API hébergée sur le PC Windows, à travers un chemin réseau privé et sécurisé.
 
-Une solution de type VPN privé contrôlé par le propriétaire est la piste recommandée pour rendre le PC joignable à distance sans exposer directement son API sur Internet. Le choix du VPN, son hébergement et sa configuration réseau restent à approuver. Aucun fournisseur ou produit VPN n'est considéré comme choisi.
+Le propriétaire a approuvé le principe d'un VPN privé, à la condition qu'il ne nécessite aucun abonnement. La solution devra être auto-contrôlée, sans fournisseur VPN payant, relais cloud ni service tiers hébergeant les données. WireGuard est une option technique privilégiée à évaluer, car son logiciel est libre et ne requiert pas d'abonnement. Son adoption définitive dépendra toutefois de la faisabilité réseau (adresse IP publique, éventuel CGNAT de l'opérateur, configuration du routeur et disponibilité du PC). Aucun coût nul ne peut être garanti avant ces vérifications : un éventuel service ou changement facturé par le fournisseur d'accès serait distinct du VPN.
 
 Flux logique :
 1. Android prépare une opération client et lui attribue un identifiant unique.
@@ -90,7 +90,7 @@ Si Windows est hors ligne, éteint ou non joignable, aucune synchronisation cent
 | API applicative | Windows | Point d'entrée sécurisé |
 | Cache de consultation Android | Android | Copie locale non autoritaire |
 | File locale des opérations en attente | Android | Opérations non encore appliquées |
-| Canal réseau privé distant | Infrastructure contrôlée par le propriétaire, choix à valider | Transport uniquement |
+| Canal réseau privé distant | VPN auto-contrôlé sans abonnement, technologie à confirmer | Transport uniquement |
 | Validation métier des opérations mobiles | Windows | Décision finale |
 | Journal d'audit central | Windows | Historique de référence |
 
@@ -109,7 +109,7 @@ Les choix suivants sont des propositions techniques compatibles avec la préfér
 | Base centrale | SQL Server (édition à déterminer) | À valider |
 | Accès aux données | Entity Framework Core | À valider |
 | Version du runtime | Version .NET LTS compatible avec les outils de déploiement retenus | À déterminer |
-| Accès distant privé | VPN privé auto-contrôlé | Piste recommandée, approbation requise |
+| Accès distant privé | VPN auto-contrôlé sans abonnement, WireGuard candidat | Principe approuvé ; faisabilité et choix technique à vérifier |
 
 Aucun projet applicatif ni dépendance ne doit être généré sur la seule base de ces propositions.
 
@@ -142,11 +142,11 @@ La formulation « lignes propres » est interprétée ici comme des entrées de 
 
 ## 8. Questions d'architecture qui bloquent l'implémentation
 
-1. **Réseau privé distant :** le propriétaire confirme-t-il l'utilisation d'un VPN privé auto-contrôlé pour joindre Windows à distance, sans service cloud tiers ?
-2. **Consultation Android hors ligne :** Android peut-il consulter le dernier cache local même lorsque le PC Windows est éteint ou inaccessible ?
-3. **Technologies concrètes :** WPF pour Windows, .NET MAUI pour Android et SQL Server pour la base centrale sont-ils acceptés ?
-4. **Données client :** quels champs constituent une fiche client et lesquels sont obligatoires ?
-5. **Traçabilité :** quelle durée de conservation des journaux est requise et quels rôles pourront les consulter ou les exporter ?
+1. **Faisabilité réseau :** le fournisseur d'accès Internet du PC Windows fournit-il une adresse IP publique joignable, ou utilise-t-il un CGNAT qui empêcherait une connexion VPN entrante directe ?\n2. **VPN :** vérifier la possibilité de déployer WireGuard sans abonnement, avec la configuration du routeur ou une solution réseau alternative ne nécessitant pas de service tiers payant.
+3. **Consultation Android hors ligne :** Android peut-il consulter le dernier cache local même lorsque le PC Windows est éteint ou inaccessible ?
+4. **Technologies concrètes :** WPF pour Windows, .NET MAUI pour Android et SQL Server pour la base centrale sont-ils acceptés ?
+5. **Données client :** quels champs constituent une fiche client et lesquels sont obligatoires ?
+6. **Traçabilité :** quelle durée de conservation des journaux est requise et quels rôles pourront les consulter ou les exporter ?
 
 ## 9. Périmètre de la première version
 
@@ -170,15 +170,15 @@ Exclus de la première version :
 
 ## 10. Séquence de réalisation proposée
 
-1. Valider le mécanisme d'accès réseau privé distant et les choix techniques bloquants.
-2. Définir le modèle client, les règles métier et les contrats de données.
-3. Définir le modèle d'identité des utilisateurs et des appareils, les règles de chiffrement et le journal d'audit.
-4. Construire le socle Windows et la persistance centrale.
-5. Construire l'API et les tests de contrat et de sécurité.
-6. Mettre en place la communication distante privée.
-7. Construire l'application Android et son stockage local.
-8. Tester les scénarios en ligne, hors ligne, de reprise, de conflit et de sécurité.
-9. Préparer l'installation, les sauvegardes, la restauration et la documentation d'exploitation.
+1. Vérifier la connectivité distante et la faisabilité d'un VPN auto-contrôlé sans abonnement.\n2. Valider les choix techniques bloquants.
+3. Définir le modèle client, les règles métier et les contrats de données.
+4. Définir le modèle d'identité des utilisateurs et des appareils, les règles de chiffrement et le journal d'audit.
+5. Construire le socle Windows et la persistance centrale.
+6. Construire l'API et les tests de contrat et de sécurité.
+7. Mettre en place la communication distante privée.
+8. Construire l'application Android et son stockage local.
+9. Tester les scénarios en ligne, hors ligne, de reprise, de conflit et de sécurité.
+10. Préparer l'installation, les sauvegardes, la restauration et la documentation d'exploitation.
 
 ## 11. État de l'implémentation et vérification
 
@@ -187,6 +187,6 @@ Exclus de la première version :
 - aucun code applicatif n'a été généré ;
 - aucun test ni build n'a été exécuté ;
 - le relais Internet tiers initialement envisagé est écarté conformément à la décision OWN-007 ;
-- le VPN privé reste une proposition technique et n'est pas encore approuvé.
+- le principe du VPN privé sans abonnement est approuvé (OWN-009) ; le choix WireGuard et la faisabilité réseau restent à vérifier.
 
 Les prochaines modifications devront rester limitées aux décisions confirmées et aux choix techniques explicitement validés. Toute proposition nouvelle restera identifiée comme telle jusqu'à approbation du propriétaire.
