@@ -1,6 +1,6 @@
 # Multivision — Baseline d'architecture
 
-- Version : 0.3
+- Version : 0.4
 - Statut : baseline mise à jour selon les décisions du propriétaire
 - Date : 2026-12-18
 - Référentiel de gouvernance : `project-architecture-governance`
@@ -69,7 +69,7 @@ Limites :
 
 La communication doit fonctionner depuis n'importe quel endroit, sans service cloud ni relais tiers. Le modèle logique est donc une communication entre l'application Android et l'API hébergée sur le PC Windows, à travers un chemin réseau privé et sécurisé.
 
-Le propriétaire a approuvé le principe d'un VPN privé, à la condition qu'il ne nécessite aucun abonnement. La solution devra être auto-contrôlée, sans fournisseur VPN payant, relais cloud ni service tiers hébergeant les données. WireGuard est une option technique privilégiée à évaluer, car son logiciel est libre et ne requiert pas d'abonnement. Son adoption définitive dépendra toutefois de la faisabilité réseau (adresse IP publique, éventuel CGNAT de l'opérateur, configuration du routeur et disponibilité du PC). Aucun coût nul ne peut être garanti avant ces vérifications : un éventuel service ou changement facturé par le fournisseur d'accès serait distinct du VPN.
+Le propriétaire a approuvé le principe d'un VPN privé, à la condition qu'il ne nécessite aucun abonnement. La solution devra être auto-contrôlée, sans fournisseur VPN payant, relais cloud ni service tiers hébergeant les données. WireGuard est une option technique privilégiée à évaluer, car son logiciel est libre et ne requiert pas d'abonnement. Son adoption définitive dépendra toutefois de la faisabilité réseau (adresse IP publique, éventuel CGNAT de l'opérateur, configuration du routeur et disponibilité du PC). Aucun coût nul ne peut être garanti avant ces vérifications : un éventuel service ou changement facturé par le fournisseur d'accès serait distinct du VPN. Le dossier de faisabilité et de déploiement est détaillé dans [network-access.md](network-access.md).
 
 Flux logique :
 1. Android prépare une opération client et lui attribue un identifiant unique.
