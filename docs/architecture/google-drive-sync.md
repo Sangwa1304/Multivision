@@ -30,7 +30,7 @@ Les termes :
 - Android peut consulter sa dernière copie locale valide sans connexion Internet.
 - Les données et échanges doivent être sécurisés et chiffrés.
 - Aucun VPN, serveur relais, backend cloud propre à Multivision ou autre service cloud tiers n'est requis ni autorisé par cette décision.
-- Les choix de technologie, de moteur de base, de format de publication et de gestion des clés restent à définir.
+- SQLite est confirmé pour la base de travail Windows. Les choix de framework d'interface, de format de publication et de gestion des clés restent à définir.
 
 Cette décision remplace les anciennes règles autorisant Android à ajouter ou modifier des clients, ainsi que l'ancien scénario de connexion directe Android-Windows par VPN.
 
@@ -40,6 +40,7 @@ Il existe trois espaces de données distincts. Ils ne doivent jamais être confo
 
 ### 3.1 Base de travail Windows
 
+- Moteur confirmé : SQLite.
 - Emplacement logique : stockage local du PC Windows.
 - Propriétaire fonctionnel : application Windows.
 - Autorité : source officielle et seule source modifiable.
@@ -293,7 +294,7 @@ Il est interdit de :
 
 | Sujet | État |
 |---|---|
-| Moteur de base Windows | À définir |
+| Moteur de base Windows | SQLite — confirmé par le propriétaire |
 | Format d'instantané Android | À définir |
 | Modèle de données publié | À définir |
 | API Google Drive et scopes OAuth | À définir |
@@ -330,6 +331,7 @@ Aucun de ces tests n'a été exécuté au moment de la rédaction.
 ## 18. État d'implémentation
 
 - Architecture cible documentée : oui.
+- Moteur de base Windows choisi : SQLite.
 - Base Windows créée ou inspectée : non.
 - Application Windows créée : non.
 - Application Android créée : non.
